@@ -1,0 +1,1798 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="ja">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-59P6298');</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6GSFMD82ME"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6GSFMD82ME');
+</script>
+<!-- End Google Tag Manager -->
+
+
+<meta name=”viewport” content=”width=device-width, initial-scale=1.0″>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta http-equiv="Content-Script-Type" content="text/javascript">
+<meta name="robots" content="index, follow">
+<meta name="verify-v1" content="DL10lk7p5RB98EXNn8lvCGm4yzRCgZGKOrcetIRZqUU=" />
+<meta name="keywords" content="ドイツビール,通信販売">
+<meta name="description" content="国内最大級のドイツビール通販サイト「BIER.JP」。銘柄・種類ともにネット販売では国内最大級の品揃えで、ドイツの地ビールをお届けします。">
+<title>【ドイツビールのbier.jp】:  最大級の取扱商品数。ビール王国ドイツの地ビールを貴方に。</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<link rel="shortcut icon" href="/images/misc/favicon.ico">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<link rel="stylesheet" href="/static/css/style.css?1242423" type="text/css">
+    <script src="https://unpkg.com/vue@3.2.0/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* style.cssの補正 */
+/* === 3列カテゴリ・カルーセル(強化版) === */
+#featured-categories .category-container{
+  max-width:1200px; margin:0 auto; padding:20px; box-sizing:border-box;
+}
+#featured-categories .category-section{ margin-top:50px; }
+#featured-categories .category-title{
+  font-size:28px; font-weight:700; color:#222;
+  border-bottom:2px solid #D3A24F; padding-bottom:12px; margin:0 0 10px 0;
+}
+#featured-categories .category-description{ font-size:15px; color:#555; margin:0 0 30px 0; }
+
+#featured-categories .product-scroll-container{
+  overflow-x:auto; padding-bottom:15px;
+  scrollbar-width:thin; scrollbar-color:#ccc #f8f9fa;
+}
+#featured-categories .product-scroll-container::-webkit-scrollbar{ height:8px; }
+#featured-categories .product-scroll-container::-webkit-scrollbar-track{ background:#f8f9fa; }
+#featured-categories .product-scroll-container::-webkit-scrollbar-thumb{ background:#ccc; border-radius:10px; }
+
+#featured-categories .product-list-scroll{ display:flex; gap:24px; }
+#featured-categories .product-card{
+  flex:0 0 calc((100% - 48px)/3);
+  background:#fff; border-radius:12px; overflow:hidden;
+  box-shadow:0 4px 15px rgba(0,0,0,.05);
+  display:flex; flex-direction:column; text-decoration:none; color:inherit;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+#featured-categories .product-card:hover{ transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,.1); }
+
+#featured-categories .product-image{ width:100%; height:220px; object-fit:cover; display:block; }
+#featured-categories .product-info{ padding:20px; display:flex; flex-direction:column; gap:8px; flex:1; }
+#featured-categories .product-name{ font-size:18px; font-weight:700; margin:0; }
+#featured-categories .product-description-card{ font-size:14px; color:#666; line-height:1.6; margin:0; flex:1; }
+#featured-categories .product-price{ font-size:16px; font-weight:700; margin:0; }
+
+#featured-categories .row-line{ display:flex; align-items:center; gap:8px; }
+#featured-categories .row-line.between{ justify-content:space-between; }
+#featured-categories .tag{ font-size:12px; padding:2px 8px; border-radius:999px; background:#f2f2f2; }
+#featured-categories .tag-cold{ background:#ffdede; }
+#featured-categories .badge-stock{ font-size:12px; padding:2px 8px; border-radius:6px; }
+#featured-categories .badge-stock.ok{ background:#eefee0; color:#2e7d32; }
+#featured-categories .badge-stock.low{ background:#fff3cd; color:#7a5d00; }
+#featured-categories .badge-stock.soldout{ background:#fdecea; color:#b71c1c; }
+
+/* スマホ */
+@media (max-width:768px){
+  #featured-categories .category-title{ font-size:22px; }
+  #featured-categories .product-card{ flex-basis:80%; }
+}
+
+/* データソース(#recommend)は表示しない */
+#recommend{ display:none !important; }
+
+
+
+font {
+   color:inherit; /* Standard browsers */
+   color:expression(this.parentNode.currentStyle['color']); /* IE */
+   font:inherit; /* Standard browsers. Font instead of font-size for Opera */
+   font-family:expression(this.parentNode.currentStyle['fontFamily']); /* IE */
+   font-size:100%; /* All browsers. Sizes are inherited */
+}
+
+/* 全体 */
+
+.home {
+	width: 95%;
+	position: relative;
+	/* ↓暫定 */
+	font-family: 'Noto Sans JP', "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+}
+.home div {
+	/*margin: 10px 10px 0 0;*/
+}
+
+.home h2 {
+	height: 40px;
+	width: 100%;
+	margin: 0;
+	text-align: center;
+}
+
+/* 1カラム3列組み用 */
+
+#news, #recommend, .banners {
+	width: 100%;
+	margin-right: -10px;
+	padding: 0;
+}
+
+.banners {
+	letter-spacing: -0.4em;
+}
+
+.banners a {
+	display: inline-block;
+	margin: 0 5px 10px 5px;
+}
+
+#recommend {
+	-moz-border-radius: 10px;
+	-webkit-border-radius: 10px;
+	-o-border-radius: 10px;
+	-ms-border-radius: 10px;
+	border-radius: 10px;
+	background-color: #eefee0;
+}
+
+/* 各ブロック */
+
+.banners a {
+	width: 240px;
+	height: 90px;
+	overflow: hidden;
+}
+
+.banners a:hover {
+	border-bottom: 10px solid #C7F464;
+	height: 80px;
+}
+
+.banners a img {
+	position: relative;
+}
+
+#news {
+	-moz-border-radius: 10px;
+	-webkit-border-radius: 10px;
+	-o-border-radius: 10px;
+	-ms-border-radius: 10px;
+	border-radius: 10px;
+	background-color: #fef0f0;
+}
+
+#news ul {
+	width: 100%;
+	padding-bottom: 10px;
+}
+
+#news ul li {
+	overflow: hidden;
+	margin: 0 20px;
+}
+
+#news p.news-header {
+	line-height: 30px;
+	height: 25px;
+	color: brown;
+}
+
+#news p.news-header:hover {
+	text-decoration: underline;
+	vertical-align: text-top;
+}
+
+#news .pop-out {
+	padding: 8px;
+	background-color: white;
+	border: 1px solid orange;
+}
+
+#recommend .recom-item {
+	float: left;
+	height: 200px;
+	/*width: 240px;*/
+	position: relative;
+	/*margin: 10px 5px 0 5px;*/
+	overflow: hidden;
+}
+
+#recommend .recom-item h3 {
+	height: 2.4em;
+	margin: 0;
+	overflow: hidden;
+	font-size: small;
+	line-height: 1.2;
+	text-align: left;
+	padding: 0 10px;
+	color: brown;
+}
+
+#recommend .recom-item h3 a {
+	text-decoration: none;
+	color: inherit;
+}
+
+#recommend .recom-item h3 a:hover {
+	text-decoration: underline;
+}
+
+#recommend .recom-item img.recom-pic {
+	display: block;
+	float: left;
+	margin: 0px 5px 0px 5px;
+	height: 160px;
+}
+
+#recommend .recom-item img.recom-icon {
+	position: absolute;
+	right: 7px;
+	bottom: 30px;
+}
+
+#recommend .recom-item p {
+	margin: 5px 0px 0px 0px;
+	line-height: 1.2;
+}
+
+#recommend .recom-item p.recom-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.recom-text b,
+.recom-text strong,
+.recom-text i,
+.recom-text u {
+	font-weight: normal !important;
+	font-style: normal !important;
+	text-decoration: none !important;
+	font-size: small !important;
+}
+
+
+        .ranking-carousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .ranking-carousel {
+            display: flex;
+            flex-wrap: nowrap;
+            transition: transform 0.5s ease;
+        }
+
+        .ranking-image-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ranking-rank {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            font-size: 18px;
+            font-family: 'Noto Sans JP', sans-serif;
+            z-index: 2;
+        }
+
+        .ranking-price {
+            position: absolute;
+            bottom: 0px;
+            right: 10px;
+            color: white;
+            font-size: 16px;
+            padding: 5px;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .ranking-card {
+            flex: 0 0 162px;
+            margin: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            box-sizing: border-box;
+            position: relative;
+            scroll-snap-align: start;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .ranking-card img {
+            max-width: 120px;
+            height: auto;
+        }
+
+        .ranking-card .ranking-info {
+            text-align: left;
+        }
+
+        .ranking-card h2 {
+            margin: 0;
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        .ranking-card p {
+            margin: 0;
+            margin-bottom: 5px;
+        }
+
+        .ranking-card::before {
+            font-family: "Font Awesome 5 Free";
+            content: "\f521";
+            font-weight: 900;
+            position: absolute;
+            top: 1px;
+            left: -5px;
+            font-size: 50px;
+            z-index: 1;
+        }
+
+        .ranking-card:nth-child(1)::before {
+            color: #e6c300;
+        }
+
+        .ranking-card:nth-child(2)::before {
+            color: #a9a9a9;
+        }
+
+        .ranking-card:nth-child(3)::before {
+            color: #815a2b;
+        }
+
+        .ranking-card:nth-child(n + 4)::before {
+            content: "\f005";
+            color: #555;
+            font-size: 48px;
+            position: absolute;
+            top: 6px;
+            left: -2px;
+            z-index: 1;
+        }
+
+        .ranking-card:nth-child(n+10)::before {
+            left: 5px;
+        }
+
+        .ranking-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .ranking-indicator {
+            width: 10px;
+            height: 10px;
+            background-color: #bbb;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .ranking-indicator.active {
+            background-color: #555;
+        }
+
+        .ranking-nav-button {
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .ranking-nav-button:hover {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .ranking-nav-button.ranking-prev {
+            left: 10px;
+        }
+
+        .ranking-nav-button.ranking-next {
+            right: 10px;
+        }
+
+div.recom-item{
+	width:33.33333%;
+	float: left;
+}
+p.recom-text::before {
+    background-image: -webkit-gradient(linear,left bottom,left top,from(#eefee0),to(rgba(238,254,224,0)));
+    background-image: linear-gradient(to top,#eefee0,rgba(238,254,224,0));
+    left: 0;
+    right: 0;
+    bottom: 0;
+    content: '';
+    position: absolute;
+    top: calc(100% - 1em);
+}
+
+@media screen and ( max-width:830px ){
+	div.recom-item{
+		width:50%;
+		float: left;
+	}
+}
+
+@media screen and ( max-width:600px ){
+	div.recom-item{
+		width:100%;
+		float: left;
+	}
+}
+
+</style>
+
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59P6298"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<!--▼ヘッダー▼-->
+
+<!-- Header -->
+<link href="https://unpkg.com/basscss@8.0.2/css/basscss.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.css" type="text/css">
+
+
+<style>
+
+.right{
+  display:none;
+}
+
+html{
+  /*max-width: 950px;*/
+  /*min-width:410px;*/
+  position:relative;
+}
+body{
+  overflow-x: hidden;
+}
+div.catalog {
+  /*max-width: 950px;*/
+
+  /*min-width:410px;*/
+	/*width : 100%;
+  margin : 0px 10px 0px 0px;
+  */
+}
+
+div.container {
+  /*max-width: 950px;*/
+  /*min-width:410px;*/
+	/*width:100%;*/
+	padding : 0px;
+	/*margin-left : 0;*/
+}
+
+div.header {
+	background-image : url("/images/misc/background_header_back.gif");
+	background-repeat : repeat-x;
+	background-position : top left;
+  /*max-width: 950px;*/
+  /*min-width:410px;*/
+  width:100%;
+	height: 130px;
+  position: sticky;
+  z-index: 999;
+  top: 0px;
+  left: 0px;
+}
+
+#ex2 .fa-stack[data-count]:after{
+  position:absolute;
+  right:0%;
+  top:1%;
+  content: attr(data-count);
+  font-size:40%;
+  padding:.6em;
+  border-radius:999px;
+  line-height:.50em;
+  color: white;
+  background:rgba(255,0,0,.85);
+  text-align:center;
+  min-width:10px;
+  font-weight:bold;
+}
+.mainnav{
+  margin:0;
+  /*max-width: 950px;*/
+  /*min-width:410px;*/
+  width:100%;
+  background-color : #FCDADC;
+  position: sticky;
+  z-index: 999;
+  top: 130px;
+  left: 0px;
+}
+
+nav{
+  margin-top:20px;
+  margin-bottom:20px;
+  
+}
+nav ul{
+  margin: 0 ;
+  padding: 0 ;
+}
+nav ul li{
+  list-style: none;
+  display: inline-block;
+  text-align: center;
+}
+nav ul li a{
+  font-size:13px;
+  text-decoration: none;
+  color: #6e6259;
+  vertical-align: middle;
+}
+nav ul li a:hover{
+  color: #CCC15A;
+}
+
+div.top {
+    position: relative;
+    z-index: 1;
+}
+div.top a {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    text-indent:-999px;
+    z-index: 2;
+
+}
+
+.top-btn{
+  position: absolute;/*絶対配置*/
+  color: white;/*文字は白に*/
+  top: 10px;
+  right: 0px;
+  z-index: 3;
+}
+
+div.top-btn{
+	float:left;
+	display:-webkit-box;
+}
+
+.top-btn div{
+	display:inline-block;
+}
+
+
+span.mainnav-icon{
+   font-size: 50px;
+}
+
+
+nav.nav-btn ul li{
+  margin-left: 10%;
+}
+/*
+div.nav-form{
+  margin-left: 5%;
+}
+
+div.nav-form div{
+  margin-left: 2%;
+}
+*/
+/*レスポンシブ用*/
+@media screen and ( max-width:639px ){
+	body{
+	 width:100%;
+   /*max-width: 950px;*/
+   /*min-width:410px;*/
+	}
+ .catalog {
+ 	margin : 0px 10px 0px 5px;
+ 	font-size : smaller;
+  width:90%;
+  /*max-width: 950px;*/
+  /*min-width:410px;*/
+ 	vertical-align:top;
+ }
+ div.catalog {
+ 	width : 95%;
+  /*max-width: 950px;*/
+  /*min-width:410px;*/
+ }
+ div.container {
+ 	padding : 0px;
+ 	/*margin : 20px;*/
+ }
+ .top-btn{
+   top:40px;
+ }
+ span.mainnav-icon{
+   font-size: 23px;
+ }
+
+ nav.nav-btn{
+  /*margin-left: 0;*/
+ }
+
+ nav.nav-btn ul li{
+  margin-left: 0;
+ }
+ div.nav-form{
+  margin-left: 5%;
+ }
+}
+
+
+@media screen and ( max-width:720px ){
+  div.nav-form{
+    display:block;
+  }
+}
+
+/*レスポンシブ用ここまで*/
+
+
+</style>
+<div class="header">
+    <form>
+        <input type="hidden" id="cartcount" value="">
+    </form>
+    <div class="top">
+      <a href="/" title="トップページに戻る">
+      </a>
+	  </div>
+    <div class="top-btn">
+    <div>
+       <span class="fa-stack fa-lg slide-toggle mainnav-icon" style="color:#800000">
+          <i class="fa fa-circle fa-stack-2x"></i>
+          <i class="fa fa-solid fa-search fa-stack-1x fa-inverse"></i>
+       </span>
+     </div>
+     <div id="ex2">
+        <a href="/?q=basketview">
+          <span class="fa-stack fa-lg has-badge mainnav-icon" data-count="" style="color: #800000;">
+              <i id="cbasge" class="fa fa-circle fa-stack-2x"></i>
+              <i class="fa fa-shopping-cart fa-stack-1x fa-inverse"></i>
+           </span>
+          </a>
+     </div>
+     <div>
+      <span class="fa-stack fa-lg slide-toggle mainnav-icon" style="color: #800000;">
+          <i class="fa fa-circle fa-stack-2x"></i>
+          <i class="fas fa-bars fa-stack-1x fa-inverse"></i>
+        </span>
+      </div>
+        
+      <!--span class="fa-stack fa-lg slide-toggle mainnav-icon" style="color: #800000;">
+          <i class="fa fa-circle fa-stack-2x"></i>
+          <i class="fas fa-bars fa-stack-1x fa-inverse"></i>
+        </span>
+        <div id="ex2" style="float:left;">
+          <a href="/?q=basketview">
+            <span class="fa-stack fa-lg has-badge mainnav-icon" data-count="" style="color: #800000;">
+              <i id="cbasge" class="fa fa-circle fa-stack-2x"></i>
+              <i class="fa fa-shopping-cart fa-stack-1x fa-inverse"></i>
+            </span>
+          </a>
+        </div-->
+    </div>
+</div>
+
+  <div class="mainnav" style="display:none;">
+   <div class="mainnav-contents">
+    <div class="clearfix flex">
+      <nav class="nav-btn col lg-col-8 md-col-10 sm-col-12 mx-auto">
+      <ul>
+        <li>
+        <a size="2" href="/?q=catalog">
+          <span class="fa-stack fa-sm" style="font-size: 1em; color: #800000;">
+            <i class="fa fa-circle fa-stack-2x"></i>
+            <i class="fas fa-book-open fa-stack-1x fa-inverse"></i>
+          </span>       
+        </a>
+        <a size="2" href="/?q=catalog" style="vertical-align:middle;">商品一覧</a>
+        </li>
+        <li>
+          <a size="2" href="/?q=info">
+            <span class="fa-stack fa-sm" style="font-size: 1em; color: #800000;">
+              <i class="fa fa-circle fa-stack-2x"></i>
+              <i class="fas fa-info fa-stack-1x fa-inverse"></i>
+            </span> 
+          </a>
+          <a size="2" href="/?q=info" style="vertical-align:middle;">ご利用案内</a>
+        </li>
+        <li>
+            <a href="https://sites.google.com/bier.jp/shop" target="_blank">
+                <span class="fa-stack fa-sm" style="font-size: 1em; color: #800000;">
+                    <i class="fa fa-circle fa-stack-2x"></i>
+                    <i class="fas fa-map-marker-alt fa-stack-1x fa-inverse"></i>
+                </span>
+            </a>
+            <a size="2" href="https://sites.google.com/bier.jp/shop" style="vertical-align:middle;" target="_blank">店舗</a>
+        </li>
+        <li>
+        <a href="/?q=concierge">
+          <span class="fa-stack fa-sm" style="font-size: 1em; color: #800000;">
+          <i class="fa fa-circle fa-stack-2x"></i>
+          <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+          </span>
+        </a>
+        <a size="2" href="/?q=concierge" style="vertical-align:middle;">お問合せ</a>
+        </li>
+      </ul>
+      </nav>
+    </div>
+    
+    <div class="clearfix mx-auto nav-form flex p2">
+      <div class="style col lg-col-2 md-col-3 sm-col-4 col-6 ml-auto mb2">
+        <img src="/images/misc/headline_style_kara_erabu.png" alt="スタイルから選ぶ">
+        <form method="get" action="/">
+          <input type="hidden" name="q" value="catalogtype">
+          <select name="type" style="width:140px;">
+            <option value="" selected>選んで下さい</option>
+            <option value="">--- Germany (ドイツ) ---</option>
+            <option value="アルト">Alt (アルト)</option>
+            <option value="ベルリナーヴァイセ">Berliner Weisse (ベルリナーヴァイセ)</option>
+            <option value="ボック">Bock (ボック)</option>
+            <option value="ブロイハン">Broyhan (ブロイハン)</option>
+            <option value="ドルトムンダー">Dortmunder (ドルトムンダー)</option>
+            <option value="ドゥンケル">Dunkel (ドゥンケル)</option>
+            <option value="ゴーゼ">Gose (ゴーゼ)</option>
+            <option value="ヘレス">Helles (ヘレス)</option>
+            <option value="ケラービア">Kellerbier (ケラービア)</option>
+            <option value="ケルシュ">Kolsch (ケルシュ)</option>
+            <option value="リヒテンハイナー">Lichtenhainer (リヒテンハイナー)</option>
+            <option value="オクトーバーフェスト">Oktoberfest (オクトーバーフェスト)</option>
+            <option value="ピルスナー">Pils/Pilsener (ピルスナー)</option>
+            <option value="ラオホ">Rauch (ラオホ)</option>
+            <option value="ロートビア">Rotbier/Frankisch (ロートビア)</option>
+            <option value="シュバルツ">Schwarz (シュバルツ)</option>
+            <option value="ヴァイツェン">Weizen/Weisbier (ヴァイツェン)</option>
+            <!--option value="ウィンナーラガー">Wiener Lager (ウィンナーラガー)</option-->
+            <option value="ビアカクテル">ビアカクテル(Radler/Cocktails)</option>
+            <option value="ビールテイスト飲料">ビアテイスト飲料(Alkoholfrei)</option>
+            <option value="">--- US (アメリカ) ---</option>
+            <option value="アメリカンペールエール">American Pale Ale(アメリカンペールエール)</option>
+            <option value="インディアペールエール">American IPA/West Coast IPA(アメリカンIPA)</option>
+            <option value="Hazy IPA ">Hazy IPA/New England IPA(ヘイジーIPA)</option>
+            <option value="">--- UK (イギリス) ---</option>
+            <option value="イングリッシュIPA">IPA/English イングリッシュIPA)</option>
+            <option value="ポーター">Porter (ポーター)</option>
+            <option value="スタウト">Stout (スタウト)</option>
+            <option value="">--- Belgium (ベルギー) ---</option>
+            <option value="ランビック">Lambic (ランビック)</option>
+            <option value="セゾン">Saison (セゾン)</option>
+            <option value="トラピスト">Trappist (トラピスト)</option>   
+            <option value="">--- Others (その他) ---</option>
+            <option value="バルチックポーター">Baltic Porter (バルチックポーター)</option>
+          </select><br>
+          <input type="image" src="/images/misc/button_erabu.png" alt="選ぶ">
+        </form>
+        <!--<a href="/?q=style" class="small">ビールのスタイルとは？</a>-->
+      </div>
+      <div class="maker col lg-col-2 md-col-3 sm-col-4 col-6 ml-auto mb2">
+        <a href="javaScript:treeMenu('search_maker')"><img src="/images/misc/headline_meigara_kara_erabu.png" alt="銘柄から選ぶ"></a>
+        <form method="get" action="/">
+        <input type="hidden" name="q" value="catalogmaker">
+        <select name="maker" style="width:140px;">
+        <option value="" selected>選んで下さい</option>
+        <option value="アルピルスバッハー">アルピルスバッハー(Alpirsbacher)</option>
+        <option value="イェヴァー">イェヴァー(Jever)</option>
+        <option value="ヴァイエンシュテファン">ヴァイエンシュテファン(Weihenstephan)</option>
+        <option value="クルムバッハ" >エク(EKU/Kulmbacher)</option>
+        <option value="エルディンガー">エルディンガー(Erdinger)</option>
+        <option value="カーメリテン">カーメリテン(Karmeliten)</option>
+        <option value="ガッフェル">ガッフェル(Gaffel)</option>
+        <option value="クルーリパブリック">クルーリパブリック(Crew Republic)</option>
+        <option value="ケストリッツァー">ケストリッツァー(Kostritzer)</option>
+        <option value="シュナイダー">シュナイダー(Schneider)</option>
+        <option value="シュネーオイレ">シュネーオイレ(Schneeeule)</option>
+        <option value="シュレンケルラ">シュレンケルラ(Schlenkerla)</option>
+        <option value="ツム・ユーリゲ">ツム・ユーリゲ(Zum Uerige)</option>
+        <option value="トゥーハー">トゥーハー(Tucher)</option>
+        <option value="パウラナー">パウラナー(Paulaner)</option>
+        <option value="ビットブルガー">ビットブルガー(Bitburger)</option>
+        <option value="フランチスカーナー">フランチスカーナー(Franziskaner)</option>
+        <option value="プランク">プランク(Plank)</option>
+        <option value="フリュー">フリュー(Fruh)</option>
+        <option value="ヘアトル">ヘアトル(Hertl)</option>
+        <option value="ホフブロイ・ミュンヘン">ホフブロイ(Hofbrau Munchen)</option>
+        <option value="マイセルズ">マイセルズ(Maisels)</option>
+        <option value="リーゲレ">リーゲレ(Riegele)</option>
+        <option value="リッターグーツ">リッターグーツ・ゴーゼ(Ritterguts Gose)</option>
+        <option value="レムケ">レムケ(Lemke)</option>
+        <!--<option value="" selected>選んで下さい</option>-->
+      </select><br>
+        <input type="image" src="/images/misc/button_erabu.png" alt="選ぶ">
+        </form>
+      </div>
+      <div class="name col lg-col-2 md-col-3 sm-col-4 col-6 ml-auto mb2">
+        <img src="/images/misc/headline_shouhinmei_kara_erabu.png" alt="商品名から選ぶ">
+        <form method="get" action="/">
+        <input type="hidden" name="q" value="catalog">
+        <input type="text" style="width:140px" name="text"><br>
+        <input type="image" src="/images/misc/button_sagasu.png" alt="さがす">
+        </form>
+      </div>
+      <!--div class="name col lg-col-2 md-col-3 sm-col-4 col-6 ml-auto mb2">
+      <img src="/images/misc/headline_sekaino_beer.png" alt="世界のビール"><br />
+      <form method="get" action="/">
+      <input type="hidden" name="q" value="catalog">
+      <select name="state" style="width:140px;">
+      <option value="" selected>選んで下さい</option>
+      <option value="アメリカ">アメリカ</option>
+      <option value="イギリス">イギリス</option>
+      <option value="イスラエル">イスラエル</option>
+      <option value="イタリア">イタリア</option>
+      <option value="インド">インド</option>
+      <option value="インドネシア">インドネシア</option>
+      <option value="エストニア">エストニア</option>
+      <option value="オーストラリア">オーストラリア</option>
+      <option value="オーストリア">オーストリア</option>
+      <option value="オランダ">オランダ</option>
+      <option value="カナダ">カナダ</option>
+      <option value="ギリシャ">ギリシャ</option>
+      <option value="スイス">スイス</option>
+      <option value="スペイン">スペイン</option>
+      <option value="スリランカ">スリランカ</option>
+      <option value="シンガポール">シンガポール</option>
+      <option value="タイ">タイ</option>
+      <option value="チェコ">チェコ</option>
+      <option value="デンマーク">デンマーク</option>
+      <option value="フィリピン">フィリピン</option>
+      <option value="フィンランド">フィンランド</option>
+      <option value="フランス">フランス</option>
+      <option value="ベトナム">ベトナム</option>
+      <option value="ベルギー">ベルギー</option>
+      <option value="ポルトガル">ポルトガル</option>
+      <option value="マルタ共和国">マルタ共和国</option>
+      <option value="メキシコ">メキシコ</option>
+      <option value="韓国">韓国</option>
+      <option value="台湾">台湾</option>
+      <option value="南アフリカ">南アフリカ</option>
+      </select><br />
+      <input type="image" src="/images/misc/button_erabu.png" alt="えらぶ" />
+      </form>
+      </div-->
+      <div class="name col lg-col-2 md-col-3 sm-col-4 col-6 ml-auto">
+      <a href="/?q=state"><img src="/images/misc/icon_chizu_kara_sagasu.png" alt="地図から探す"></a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+<script>
+$(document).ready(function(){
+  $(".slide-toggle").click(function(){
+          var chk = $(".mainnav").css("display");
+          $(".mainnav").animate({
+          height: "toggle"
+      });
+          if( chk == "none" ){
+          $(".mainnav").fadeIn().css("display","inline-block");
+      }
+  });
+  $('.has-badge').attr('data-count',document.getElementById('cartcount').value);
+  if(document.getElementById('cartcount').value == 0){
+      $('#ex2').removeAttr('id')
+  }
+  
+});
+</script>
+<!-- Body -->
+
+
+<!--/// * * 本文 * * ///-->
+<div class="catalog home mx-auto">
+        <div id="app">
+                <!--v-app-->
+<!--▼バナーのブロック１▼-->
+<div id="campaign" style="text-align: center;" class="banners mx-auto mt1">
+</div><!-- banners -->
+<div class="bannertags" style="padding: 5px; text-align: center;">
+
+<a href="https://bier.jp/?q=fest" class="btn-gradient-radius">#オクトーバーフェスト</a>
+<a href="https://bier.jp/?q=catalog&type=%E3%83%90%E3%83%A9%E3%82%A8%E3%83%86%E3%82%A3%E3%82%BB%E3%83%83%E3%83%88" class="btn-gradient-radius">#ギフトセット</a>
+<a href="https://bier.jp/?q=bargain" class="btn-gradient-radius">#特価品</a>
+<a href="https://bier.jp/?q=sours" class="btn-gradient-radius">#サワー</a>
+<a href="https://bier.jp/?q=world" class="btn-gradient-radius">#世界のビアスタイル</a>
+<a href="https://bier.jp/?q=nonalcohol" class="btn-gradient-radius">#ノンアルコール</a>
+<a href="https://bier.jp/?q=nofoodloss" class="btn-gradient-radius">#NoFoodLoss</a>
+
+<style>
+.btn-gradient-radius {
+  display: inline-block;
+  padding: 7px 20px;
+  border-radius: 25px;
+  margin-bottom: 5px;
+  text-decoration: none;
+  color: #FFF;
+  background-image: linear-gradient(45deg, #FFC107 0%, #ff8b5f 100%);
+  transition: .4s;
+}
+
+.btn-gradient-radius:hover {
+  background-image: linear-gradient(45deg, #FFC107 0%, #f76a35 100%);
+}
+
+</style>
+
+
+</div>
+<!--▼ランキングのブロック▼-->
+    <div id="ranking-app">
+        <h1>総合ランキング</h1>
+        <div class="ranking-carousel-container">
+            <div class="ranking-carousel" :style="{ transform: `translateX(-${activeIndex * 182}px)`}"
+            @touchstart="touchStart"
+            @touchend="touchEnd">
+                <div class="ranking-card" v-for="(item, index) in data" :key="item.ItemId">
+<a :href="'https://bier.jp/itemdetail/'+item.ItemId">
+                    <div class="ranking-image-container">
+                        <img :src="'https://bier.jp/images/beeroriginal/'+item.ImgPath" :alt=item.ItemName />
+                        <div class="ranking-rank" v-text="index + 1"></div>
+                        <div class="ranking-price" v-text="`${item.BoxPrice} 円`"></div>
+                    </div>
+                    <div class="ranking-info">
+                        <h2>{{ item.ItemName }}</h2>
+                    </div>
+</a>
+                </div>
+            </div>
+            <div class="ranking-nav-button ranking-prev" @click="navigate('prev')">&#10094;</div>
+            <div class="ranking-nav-button ranking-next" @click="navigate('next')">&#10095;</div>
+        </div>
+        <!--div class="ranking-indicators">
+            <div class="ranking-indicator" v-for="(item, index) in data" :key="index"
+                :class="{ 'active': index === activeIndex }" @click="changeSlide(index)"></div>
+        </div-->
+    </div>
+
+    <script>
+        const rankingApp = Vue.createApp({
+            data() {
+                return {
+                    data: [],
+                    activeIndex: 0,
+                    startX: 0,
+                    endX: 0
+                };
+            },
+            methods: {
+                fetchTopRanking() {
+                    axios.get('https://bier.jp/opendata/top10_detail.json')
+                        .then(response => {
+                            this.data = response.data.data;
+                        })
+                        .catch(error => {
+                            console.error(error);
+                        });
+                },
+                changeSlide(index) {
+                    this.activeIndex = index;
+                },
+                navigate(direction) {
+                    if (direction === 'prev' && this.activeIndex > 0) {
+                        this.activeIndex--;
+                    } else if (direction === 'next' && this.activeIndex < this.data.length - 1) {
+                        this.activeIndex++;
+                    }
+                },
+                touchStart(e) {
+                    this.startX = e.changedTouches[0].clientX;
+                },
+                touchEnd(e) {
+                    this.endX = e.changedTouches[0].clientX;
+                    this.handleGesture();
+                },
+                handleGesture() {
+                    if (this.startX - this.endX > 50) {
+                        this.navigate('next');
+                    } else if (this.startX - this.endX < -50) {
+                        this.navigate('prev');
+                    }
+                }
+            },
+            mounted() {
+                this.fetchTopRanking();
+            }
+        });
+        rankingApp.mount('#ranking-app');
+    </script>
+
+<!--▼おすすめセット商品のブロック▼-->
+<div id="recommend" class="clearfix">
+	<h2><img src="/images/misc/headline_osusume_shouhin.png" alt="おすすめ商品" title="おすすめ商品"></h2>
+	<div class="">
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Sx163">猫の8本セット</a></h3>
+			<a href="/itemdetail/Sx163"><img src="/images/beeroriginal/sx-163.jpg" class="recom-pic" data-price="4,980" data-category="バラエティセット"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: バラエティセット</span><BR>
+<span style="font-weight: bold;">価格: 4,980円(8本入)</span><BR>
+<span style="font-weight: bold;">在庫: 残3</span><BR>
+<BR>
+<b>猫のラベルのベルギービールセット</b><br><br>
+De Poesとはベルギーの公用語であるフラマン語で「猫」を意味し、醸造所名のBrouwerij De Poesは日本語に訳すと「猫の醸造所」となります。地元ベルギー産100%の原料を生産者から直接仕入れています。かわいいラベルが特徴のボトルを2本ずつ4種類集め、猫の日に合わせてセットにいたしました。<br>
+<br>
+<br><b>【セット内容】</b><br>
+・猫のブロンド瓶（8.0%/330ml）2本<br>
+(ポペリンゲ産ホップの苦味と、オレンジピールとコリアンダーによるスパイシーさの絶妙なバランス)<br></font></b>...</p>
+			<!--p><a href="/itemdetail/Sx163">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Sx162">【お中元に】HERTLギフトセット（白箱入り）</a></h3>
+			<a href="/itemdetail/Sx162"><img src="/images/beeroriginal/sx-162.jpg" class="recom-pic" data-price="4,500" data-category="バラエティセット"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: バラエティセット</span><BR>
+<span style="font-weight: bold;">価格: 4,500円(8本入)</span><BR>
+<span style="font-weight: bold;">在庫: 残4</span><BR>
+<BR>
+バイエルン・フランケン地方で一番小さな醸造所、ヘアトルのビールセットです。<br> 
+醸造家でありビアソムリエでもあるDavid Hertlさんの家族が登場し、ケラービアの「おじいさん」、へレスの「お母さん」、ヴァイツェンが「お父さん」、そして「おばあちゃん」がボックビア。<br>
+各種2本ずつ集めたセット。
+白箱でのお届けとなりますので、贈り物に最適です！<br>
+<br><b>【セット内容】</b><br>
+1.<a href="https://bier.jp/itemdetail/Hx106i">Opa's Liebling</a>（5.0%/500ml）<br>
+2.<a</font></b>...</p>
+			<!--p><a href="/itemdetail/Sx162">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Fx008">【9/2出荷開始】ホフブロイ・オクトーバーフェストビア【2025】</a></h3>
+			<a href="/itemdetail/Fx008"><img src="/images/beeroriginal/fx-008.jpg" class="recom-pic" data-price="13,400" data-category="オクトーバーフェスト"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: オクトーバーフェスト</span><BR>
+<span style="font-weight: bold;">価格: 13,400円(20本入)</span><BR>
+<span style="font-weight: bold;">在庫: ◎</span><BR>
+<BR>
+世界最大のビール祭り「オクトーバーフェスト」で、座席数1万席を数える最大テントが「バイエルン州立ホフブロイ・ミュンヘン醸造所」。<br>
+そのオクトーバーフェストメインビールがついに登場！
+<br>
+さわやかな苦味とほのかな甘みが絶妙で、ゴクゴクと飲めるビールです。<br>
+
+<br><b>こちらの商品は冷蔵配送できません。</b><br>
+
+<br>▼ホフブロイ専用グラス・ジョッキもご用意しておりますので、ご覧ください。<br>
+　専用グラス：「<a href="/itemdetail/Gx070">300ml</a>」
+「<a href="/itemdetail/Gx0</font></b>...</p>
+			<!--p><a href="/itemdetail/Fx008">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Fx006">【予約受付中】パウラナー・オクトーバーフェストビア【2025】(9月下旬以降入荷予定)</a></h3>
+			<a href="/itemdetail/Fx006"><img src="/images/beeroriginal/fx-006.jpg" class="recom-pic" data-price="12,700" data-category="オクトーバーフェスト"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: オクトーバーフェスト</span><BR>
+<span style="font-weight: bold;">価格: 12,700円(20本入)</span><BR>
+<span style="font-weight: bold;">在庫: ◎</span><BR>
+<BR>
+<b>ビール王国、本場ドイツで愛されNo.1！</b>
+<br>
+公認の6大醸造所の中でNo.1の知名度を誇るパウラナー社が<br>オクトーバーフェストの為だけに醸造した特別なビールです。<br>
+品格があり、飲み飽きしない味わいをしたラガータイプです。<br>
+アルコール度数は、やや高めの仕上がりですが、日本人好みの味わい！<br>
+
+<br>▼パウラナー専用グラス・ジョッキもご用意しておりますのでご覧ください！<br>
+　専用グラス（ヴァイスビア）：「<a href="https://bier.jp/itemdetail/Gx032">300ml</a>」<br>
+　専用</font></b>...</p>
+			<!--p><a href="/itemdetail/Fx006">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Sx156">【誕生日・ギフトに】ドイツビールギフト8本セットpart2（白箱入り）</a></h3>
+			<a href="/itemdetail/Sx156"><img src="/images/beeroriginal/sx-156.jpg" class="recom-pic" data-price="3,527" data-category="バラエティセット"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: バラエティセット</span><BR>
+<span style="font-weight: bold;">価格: 3,527円(8本入)</span><BR>
+<span style="font-weight: bold;">在庫: 残1</span><BR>
+<BR>
+<b>ドイツビールを代表するスタイル、銘柄を8種類、1本ずつ集めたセットです。</b><br>
+<br>
+白箱でのお届けとなりますので、贈り物に最適です！<br>
+<br>
+オリジナルセット第2弾。ドイツビールの歴史と多様さを理解していただくためのセットです。ドイツと言えばラガービール。現代ドイツビールの原点ともいえる淡色のラガービールを比較してその違いを理解していただくとともに、スタウトとは違うドイツの黒ビール、「液体のパン」という言葉を理解してもらえる飲みごたえのあるビールから珍しいノンアルコールのヴァイツェンやサワーなど幅広い味わいを体験できます。<br>
+<br><b>【セ</font></b>...</p>
+			<!--p><a href="/itemdetail/Sx156">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Gx074">【正規輸入品】RASTAL テク 3.0 ゴブレット 42cl (※バラ売り）</a></h3>
+			<a href="/itemdetail/Gx074"><img src="/images/beeroriginal/gx-074.jpg" class="recom-pic" data-price="880" data-category="専用グラス"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: 専用グラス</span><BR>
+<span style="font-weight: bold;">価格: 880円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: ◎</span><BR>
+<BR>
+イタリアの醸造家Teo Musso氏と官能評価のスペシャリストでもある世界的ビール専門家Lorenzo "Kuaska" Dabove氏のデザインによリ生まれた、世界最高峰のビールグラスです。<br>
+<br>
+ワイングラスのような形ですがワイングラスではありません。ビールのために試行錯誤を重ねて生まれたビール専用のグラスです。大きく広がり上に向かって狭まっていく独特の形状で、少量のビールでも十分に香りを感じられテイスティングに最適です。また、開口部は唇にフィットし、適度な流速と共に舌上で広がるため味わいもより豊かに感じられ、様々なスタイルのビールを楽しむことができます。脚付きグラスです</font></b>...</p>
+			<!--p><a href="/itemdetail/Gx074">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Bx109i">【※バラ売り】ベアレン マイボック</a></h3>
+			<a href="/itemdetail/Bx109i"><img src="/images/beeroriginal/bx-109.jpg" class="recom-pic" data-price="452" data-category="マイボック"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: マイボック</span><BR>
+<span style="font-weight: bold;">価格: 452円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: 残11</span><BR>
+<BR>
+<b>長期熟成の濃厚ラガー</b><br><br>
+春にしか飲めない！麦芽の甘みを感じる長期熟成の贅沢なラガービール。<br><br>
+ボックとはアルコールのやや高いコクのあるドイツスタイルのビール。冬の間の熟成を経て美味しくなることから、ドイツでは春の訪れを告げる5月のビールとして親しまれています。マイ(Mai)とはドイツ語で5月のこと。ベアレンでも通常よりも長期間の熟成を経て、本場の美味しさそのままのマイボックに仕上がりました。<br><br>
+
+<br><b>※こちらのページはバラ売り専用となっており、本数は1本から承ることが出来ます。(同一梱包が可能な場合送料は自動調整されま</font></b>...</p>
+			<!--p><a href="/itemdetail/Bx109i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Hx030i">【※バラ売り】リッターグーツ ゴーゼ</a></h3>
+			<a href="/itemdetail/Hx030i"><img src="/images/beeroriginal/hx-030.jpg" class="recom-pic" data-price="780" data-category="ゴーゼ"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: ゴーゼ</span><BR>
+<span style="font-weight: bold;">価格: 780円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: ◎</span><BR>
+<BR>
+塩とコリアンダーを加えて醸造するライプツィッヒの伝統的白ビールです。<br>
+<br>▼リッターグーツ・ゴーゼ専用グラスもご用意しておりますので、ご覧くださいませ。<br>
+「<a href="http://bier.jp/itemdetail/Gx067">500ml専用グラス</a>」<br>
+
+<br>※画像はイメージとなり、リサイクルボトルを使用している為、ボトルに擦れがございます。予めご了承下さいませ。<br>
+
+
+<br><b>※こちらのページはバラ売り専用となっており、本数は1本から承ることが出来ます。(同一梱包が可能な場合送料は自動調整されます。)</b><br</font></b>...</p>
+			<!--p><a href="/itemdetail/Hx030i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Ox123i">【※バラ売り】ハライコ ウィンナーヴルシェン 4本(300g)缶</a></h3>
+			<a href="/itemdetail/Ox123i"><img src="/images/beeroriginal/ox-123.jpg" class="recom-pic" data-price="980" data-category="食品"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: 食品</span><BR>
+<span style="font-weight: bold;">価格: 980円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: 残12</span><BR>
+<BR>
+缶詰タイプのウィンナーソーセージ。<br>上質の豚肉と天然岩塩からつくられた細挽きウィンナー。缶詰の特性を生かし、とても質の高いソーセージに仕上がっています。<br>ドイツでは粗挽きタイプよりも、本商品のような細挽き・絹挽きが好まれています。<br>ご自宅用、ギフトはもちろん、アウトドア、非常食としてもおすすめです。<br>
+
+<br>加熱せずにそのままでも召し上がれますが、茹でて食べるのがおすすめです。缶の中にお湯を入れて10分程度温めるだけでも気軽に味わえます。(ヤケドにご注意ください)<br>
+
+<br>■保存方法：直射日光を避けて保存してください。
+<br>■缶サイズ：直径</font></b>...</p>
+			<!--p><a href="/itemdetail/Ox123i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Bx103i">【※バラ売り】ベアレン クラシック</a></h3>
+			<a href="/itemdetail/Bx103i"><img src="/images/beeroriginal/bx-103.jpg" class="recom-pic" data-price="400" data-category="ドルトムンダー"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: ドルトムンダー</span><BR>
+<span style="font-weight: bold;">価格: 400円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: ◎</span><BR>
+<BR>
+<b>コクと苦みのバランスが良い</b><br><br>
+100年前のドルトムントのレシピを再現。コクと苦みのバランスがよくしっかりとした味わい。<br>
+
+<br>
+
+<br><b>※こちらのページはバラ売り専用となっており、本数は1本から承ることが出来ます。(同一梱包が可能な場合送料は自動調整されます。)</b><br>
+
+</font></b>...</p>
+			<!--p><a href="/itemdetail/Bx103i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Zx104i">【※バラ売り】フランチスカーナー へーフェ ヴァイスビア[500ml]</a></h3>
+			<a href="/itemdetail/Zx104i"><img src="/images/beeroriginal/zx-104.jpg" class="recom-pic" data-price="673" data-category="ヴァイツェン"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: ヴァイツェン</span><BR>
+<span style="font-weight: bold;">価格: 673円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: ◎</span><BR>
+<BR>
+大麦の他に小麦を50％以上使った、上面発酵型（エール型）ビール。クリスタルビア以外は酵母を濾過しないので、見た目は透明感のない白濁した色合いをしています。<br>豊かな泡立ちとバナナや柑橘系の甘い香りが特徴的な南ドイツの伝統的なビールです。<br>
+
+<br>※画像はイメージとなり、グラスは付きません。<br>
+
+<br>▼フランチスカーナー専用グラスもご用意しております！<br>
+　専用グラス：「<a href="http://bier.jp/itemdetail/Gx002">300ml</a>」
+「<a href="http://bier.jp/itemdetail/Gx0</font></b>...</p>
+			<!--p><a href="/itemdetail/Zx104i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Hx104i">【※バラ売り】パパズヴァイスハイト</a></h3>
+			<a href="/itemdetail/Hx104i"><img src="/images/beeroriginal/hx-104.jpg" class="recom-pic" data-price="580" data-category="ヴァイツェン"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: ヴァイツェン</span><BR>
+<span style="font-weight: bold;">価格: 580円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: ◎</span><BR>
+<BR>
+バイエルン・フランケン地方で一番小さな醸造所、ヘアトルのヘーフェヴァイスビア(酵母入りのヴァイツェン)です。このシリーズには醸造家でありビアソムリエでもあるDavid Hertlさんの家族が登場しますが、ヴァイツェンは「お父さん」です。<br><br>
+ヴァイスビアの「白さ」と「知恵」をかけたヴァイスハイト(Weißheit)というネーミングもユニークです。<br><br>
+原材料：麦芽（小麦・大麦）、ホップ
+<br>
+<br><b>※こちらのページはバラ売り専用となっており、本数は1本から承ることが出来ます。(同一梱包が可能な場合送料はご請求時に調整されます。)</b><br>
+</font></b>...</p>
+			<!--p><a href="/itemdetail/Hx104i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Ix109i">【※バラ売り】ブドバー</a></h3>
+			<a href="/itemdetail/Ix109i"><img src="/images/beeroriginal/ix-109n.jpg" class="recom-pic" data-price="350" data-category="ピルスナー"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: ピルスナー</span><BR>
+<span style="font-weight: bold;">価格: 350円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: ◎</span><BR>
+<BR>
+<b>バドワイザー誕生の元になったビール</b><br>ホップ産地の有名どころであるザーツホップ、世界で最も上質とされるモルトのひとつであるモラヴィアン・モルト、地下300mの井戸から汲み上げられた良質な地下天然水、この3つの厳選された素材で造られる麦芽100％のプレミアムビールです。<br>
+チェコのビール業界を代表する豊かな香りと滑らかな喉越し、クリーミーなモルトとデリケートでホップの花が香ばしいアロマ香るビールです。<br>お肉料理との相性抜群です。<br>
+<br>※画像はイメージとなり、グラスは付きません。<br>
+<br><b>※こちらのページはバラ売り専用となっており、本</font></b>...</p>
+			<!--p><a href="/itemdetail/Ix109i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Ox301i">【※バラ売り】アルピルスバッハー ヴァイツェン</a></h3>
+			<a href="/itemdetail/Ox301i"><img src="/images/beeroriginal/ox-301n.jpg" class="recom-pic" data-price="620" data-category="ヴァイツェン"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: ヴァイツェン</span><BR>
+<span style="font-weight: bold;">価格: 620円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: 欠品中</span><BR>
+<BR>
+<b>アルピルスバッハー・クロスターブロイ社：ドイツ南西部シュヴァルツヴァルト(黒い森)にある900年以上の歴史を誇る僧院醸造所</b><br>
+淡く蜂蜜のような黄色と、白濁色をしたクリーミーで豊かな泡立ちをしております。<br>
+ヨーロッパでは珍しい黒い森の天然軟水を使用。天然軟水と調和した新鮮な酵母の香りは、ほのかにバナナの香りとナツメグのスパイシーな香りがします。<br>
+最初の一口は爽快感で溢れ、そのあとにくる優雅なコクに心地よさを感じるヴァイツェンです。<br>
+<br>▼上面醗酵　麦芽比重：12.5％ テイスト：フルーティーリフレッシング<br>色合い：ゴールデンブラウン</font></b>...</p>
+			<!--p><a href="/itemdetail/Ox301i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Ax143i">【※バラ売り】ショルシュ アイスボック30</a></h3>
+			<a href="/itemdetail/Ax143i"><img src="/images/beeroriginal/ax-143.jpg" class="recom-pic" data-price="6,200" data-category="アイスボック"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: アイスボック</span><BR>
+<span style="font-weight: bold;">価格: 6,200円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: ◎</span><BR>
+<BR>
+ドイツのショルシュブロイが手掛ける、アルコール度数30%のアイスボック。
+アルコール度数13%のドッペルボックを6倍に濃縮し、1年以上かけて造られます。
+力強い甘味とスパイシーなアルコール感を伴った魅惑的な味わいが特徴です。
+極高アルコールビールでありながら、あらゆるニュアンスが繊細に造りこまれています。<br>
+
+
+<br><b>※こちらのページはバラ売り専用となっており、本数は1本から承ることが出来ます。(同一梱包が可能な場合送料は自動調整されます。)</b><br>
+</font></b>...</p>
+			<!--p><a href="/itemdetail/Ax143i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Cx313i">【※バラ売り】ツム ユーリゲ アルトビール</a></h3>
+			<a href="/itemdetail/Cx313i"><img src="/images/beeroriginal/cx-313.jpg" class="recom-pic" data-price="600" data-category="アルト"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: アルト</span><BR>
+<span style="font-weight: bold;">価格: 600円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: 残8</span><BR>
+<BR>
+<b>スウィングトップボトルの長い首から注がれる琥珀色は高クオリティビール</b><br>
+ビターチョコレートやこんがりと焼いたトーストのような香りと、微かなミントの香りが調和することで生まれる芳醇な香りが人々を魅了します。<br>
+一番の魅力は、ホップとローストした麦芽の紡ぎだす苦味。ドイツのビールにしては珍しく、アメリカのIPAのような苦味が、最初から最後まで先行します。<br>
+アルトの代表格・名品と言われています。是非、お試しください。<br>
+
+<br>▼ツム・ユーリゲ専用グラスもご用意しておりますので、ご覧ください！<br>
+　専用グラス：「 <a href="htt</font></b>...</p>
+			<!--p><a href="/itemdetail/Cx313i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Ox435i">【※バラ売り】マイスナー シュヴェルター ウアブロイ</a></h3>
+			<a href="/itemdetail/Ox435i"><img src="/images/beeroriginal/ox-435.jpg" class="recom-pic" data-price="820" data-category="エクスポート"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: エクスポート</span><BR>
+<span style="font-weight: bold;">価格: 820円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: 残14</span><BR>
+<BR>
+<b>550年以上の歴史を持つザクセン州最古のプライベート醸造所</b><br>
+金色の輝きと白い泡が美しいエクスポートビール。ハーブやレモンタイムの香りが広がり、まろやかな口当たりと甘味・苦味の調和が楽しめます。力強く、丸みのある味わいが魅力です。
+
+<br>
+
+
+
+<br><b>※こちらのページはバラ売り専用となっており、本数は1本から承ることが出来ます。(同一梱包が可能な場合送料は自動調整されます。)</b><br>
+</font></b>...</p>
+			<!--p><a href="/itemdetail/Ox435i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Ex572i">【※バラ売り】ヒルシュブロイ メルツェン</a></h3>
+			<a href="/itemdetail/Ex572i"><img src="/images/beeroriginal/ex-572.jpg" class="recom-pic" data-price="860" data-category="メルツェン"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: メルツェン</span><BR>
+<span style="font-weight: bold;">価格: 860円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: 残12</span><BR>
+<BR>
+やや強めでホップの強い「メルツェン」は、「夏休み」に入る前の3月に醸造される最後のビールとして飲まれていました。そのため、アルコール度数が高く、ホップの量も多いことから、暑い時期にピッタリのビールです。
+<br>
+<br><b>※画像はイメージとなり、グラスは付きません。</b><br>
+
+<br><b>※こちらのページはバラ売り専用となっており、本数は1本から承ることが出来ます。(同一梱包が可能な場合送料は自動調整されます。)</b><br>
+</font></b>...</p>
+			<!--p><a href="/itemdetail/Ex572i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Kx600i">【※バラ売り】プランク ヘフェ ヴァイツェン（要冷蔵）</a></h3>
+			<a href="/itemdetail/Kx600i"><img src="/images/beeroriginal/kx-600.jpg" class="recom-pic" data-price="880" data-category="ヴァイツェン"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: ヴァイツェン</span><BR>
+<span style="font-weight: bold;">価格: 880円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: 欠品中</span><BR>
+<BR>
+<b>2022年 World Beer Cup German-Style Wheat Ale部門 銅賞受賞！</b><br>プランク醸造所はドイツのバイエルン州ラーバー村で400年前から16代長男世襲の、伝統的家族経営の小規模醸造所です。<br>このヘフェ・ヴァイツェンは、酵母無ろ過の小麦ビールです。フルーティーなフレーバーと麦芽の柔らかい甘みに続いて、スパイシーな香りが口の中に広がります。<br>絶妙なバランスが取れたプランクのフラッグシップビールです。<br><br>
+<b>※こちらのページはバラ売り専用となっており、本数は1本から承ることが出来ます。</b><br>
+</font></b>...</p>
+			<!--p><a href="/itemdetail/Kx600i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Ax990i">【※バラ売り】ツイートIPA瓶</a></h3>
+			<a href="/itemdetail/Ax990i"><img src="/images/beeroriginal/ax-990.jpg" class="recom-pic" data-price="755" data-category="IPA"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: IPA</span><BR>
+<span style="font-weight: bold;">価格: 755円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: 残19</span><BR>
+<BR>
+その人気から定番商品化された、羽根の様に軽やかなニューイングランドIPA。
+フルーツバスケットを彷彿とさせるフレッシュでジューシーな風味が印象的で、
+時折感じるハーブの様な爽やかさも感じられます。そして微かに感じる松の様な香りと
+適度な苦味が、インゼルらしいドライで心地よいフィニッシュを演出しています。<br>
+
+<br><b>※こちらのページはバラ売り専用となっており、本数は1本から承ることが出来ます。(同一梱包が可能な場合送料は自動調整されます。)</b><br>
+</font></b>...</p>
+			<!--p><a href="/itemdetail/Ax990i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Bx112i">【※バラ売り】ベアレン コローニア</a></h3>
+			<a href="/itemdetail/Bx112i"><img src="/images/beeroriginal/bx-112.jpg" class="recom-pic" data-price="452" data-category="ケルシュ"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: ケルシュ</span><BR>
+<span style="font-weight: bold;">価格: 452円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: 残2</span><BR>
+<BR>
+<b>香り華やかなケルシュスタイルのビール</b><br><br>
+ドイツ・ケルン発祥のケルシュスタイル、軽やかな味わいの淡色エールビール。ビールでは世界で唯一原産地呼称が法律で認められその名称が保護されているため、「コローニア」という商品名になっています。 上面発酵酵母を使用した華やかな香りとスムーズで飲み口の良いビールです。現地では、シュタンゲと呼ばれる200mlの小さなグラスで同じビールを何杯も飲むのが慣習で、その光景はさながら「わんこそば」のよう。
+<br><br></font></b>...</p>
+			<!--p><a href="/itemdetail/Bx112i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Ox404i">【※バラ売り】カーメリテン クロスター ドゥンケル</a></h3>
+			<a href="/itemdetail/Ox404i"><img src="/images/beeroriginal/ox-404.jpg" class="recom-pic" data-price="700" data-category="ドゥンケル"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: ドゥンケル</span><BR>
+<span style="font-weight: bold;">価格: 700円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: 残5</span><BR>
+<BR>
+<b>ミュンヘンの北東、シュトラウビングの街に建てられたカーメリテン修道院。その修道院内の醸造所として始まり、650年を迎えたカーメリテン醸造所</b><br>キャラメルやチョコレートのようなアロマの、濃色麦芽を使用したダークビールです。<br>
+
+<br>◎ケース売りは→「<a href="http://bier.jp/itemdetail/Ox404"> こちら </a>」となります。<br>
+
+<br><b>※こちらのページはバラ売り専用となっており、本数は1本から承ることが出来ます。(同一梱包が可能な場合送料は自動調整されます。)</b><br>
+<br><b>※画像はイメ</font></b>...</p>
+			<!--p><a href="/itemdetail/Ox404i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Bx108i">【※バラ売り】ベアレン ライ麦ビール</a></h3>
+			<a href="/itemdetail/Bx108i"><img src="/images/beeroriginal/bx-108.jpg" class="recom-pic" data-price="452" data-category="ロッゲン"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: ロッゲン</span><BR>
+<span style="font-weight: bold;">価格: 452円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: ◎</span><BR>
+<BR>
+<b>ライ麦麦芽使用の芳醇な香りのビール</b><br><br>
+原料にライ麦を使用して造る、南ドイツの伝統的なエールビール。酵母が残っているため白く濁っており、ライ麦パンを思わせる芳醇な香りと、麦芽由来のほのかな酸味、熟したバナナや桃のようなフルーティさが特徴です。<br><br>
+とろみを感じるような口当たりはこのビールでしか味わえない感覚で、その製造方法の難しさから世界的にも仕込むところが少なくなっている幻のビールです。<br><br></font></b>...</p>
+			<!--p><a href="/itemdetail/Bx108i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Hx520i">【※バラ売り】オールグリーン ホワイトアスパラガス														</a></h3>
+			<a href="/itemdetail/Hx520i"><img src="/images/beeroriginal/hx-520.jpg" class="recom-pic" data-price="430" data-category="食品"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: 食品</span><BR>
+<span style="font-weight: bold;">価格: 430円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: 残18</span><BR>
+<BR>
+非常に希少価値の高いホワイトアスパラをお手軽に楽しめるよう水煮にしました。やわらかい食感とほのかな甘みがクセになります。よく冷やしたアスパラに溶かしバターやドレッシング、マヨネーズなどを付けるだけでも充分ですが、お好みでハムなどを添えて、ワインやプレミアムビールと一緒に食べれば、ちょっとした贅沢なひと時にぴったりです！
+<br><br>商品保護のため液体で満たされており、開栓時にこぼれることがありますのでお気を付けください。(捨てずにお料理等にご利用いただくことをお勧めします)<br>
+
+
+
+<br>■内容量：固形量205g/内容総量345g
+<br>
+
+<br><b>※こち</font></b>...</p>
+			<!--p><a href="/itemdetail/Hx520i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Gx104i">【正規輸入品】Craft Master Pure 41cl (※バラ売り）</a></h3>
+			<a href="/itemdetail/Gx104i"><img src="/images/beeroriginal/gx-104.jpg" class="recom-pic" data-price="700" data-category="専用グラス"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: 専用グラス</span><BR>
+<span style="font-weight: bold;">価格: 700円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: ◎</span><BR>
+<BR>
+<b>ドイツのグラスメーカー「RASTAL社」のビールグラス！</b><br>
+円錐形のフォルムで香りが際立ち、少し開いた薄い飲み口で口いっぱいに味わいが広がります。ビールのみならずソフトドリンクや蒸留酒など幅広い飲み物に使えるグラスです。
+<br>
+
+<br><b>▼グラスサイズ▼</b><br>
+　直径約8.8cm×高さ約11.2cm<br>
+
+<br>※グラスは１個からご購入いただけます。<br>
+※グラスに気泡や細かいキズ(スレ)等が入っている場合がございます。予めご了承くださいませ。<br>
+<br>
+
+</font></b>...</p>
+			<!--p><a href="/itemdetail/Gx104i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Gx103i">【正規輸入品】Craft Master One 47cl (※バラ売り）</a></h3>
+			<a href="/itemdetail/Gx103i"><img src="/images/beeroriginal/gx-103.jpg" class="recom-pic" data-price="700" data-category="専用グラス"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: 専用グラス</span><BR>
+<span style="font-weight: bold;">価格: 700円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: ◎</span><BR>
+<BR>
+<b>ドイツのグラスメーカー「RASTAL社」のビールグラス！</b><br>
+円錐形のフォルムで香りが際立ち、少し開いた薄い飲み口で口いっぱいに味わいが広がります。ビールの種類を問わず使いやすいビールグラスです。
+<br>
+
+<br><b>▼グラスサイズ▼</b><br>
+　直径約8.3cm×高さ約16.8cm<br>
+
+<br>※グラスは１個からご購入いただけます。<br>
+※グラスに気泡や細かいキズ(スレ)等が入っている場合がございます。予めご了承くださいませ。<br>
+<br>
+
+</font></b>...</p>
+			<!--p><a href="/itemdetail/Gx103i">詳細</a></p-->
+			
+		</div>
+		
+		<div class="recom-item mt2">
+			<h3><a href="/itemdetail/Dx108i">【※バラ売り】アインベッカー・マイ・ウア・ボック</a></h3>
+			<a href="/itemdetail/Dx108i"><img src="/images/beeroriginal/dx-108.jpg" class="recom-pic" data-price="520" data-category="ボック"></a>
+			<p class="recom-text"><span style="font-weight: bold;">カテゴリ: ボック</span><BR>
+<span style="font-weight: bold;">価格: 520円(1本)</span><BR>
+<span style="font-weight: bold;">在庫: 残12</span><BR>
+<BR>
+3月～5月にかけて飲み楽しまれている春ビール“マイボック（MAI=英語のMAY：5月の意）”は、ブロンズ色のビールにソフトなモルトのキャラクターとホップのドライ感が心地良く感じられます。<br>かすかにスパイシーで、ほのかにエステル香があり、炭酸が効いていて爽やかな飲み口をもっています。<br>
+
+<br>▼2種類の専用グラスもございますので、ぜひご覧ください。<br>・<a href="http://bier.jp/itemdetail/Gx021">アインベッカー200ml専用グラス</a><br>・<a href="http://bier.jp/itemdetail/Gx047"></font></b>...</p>
+			<!--p><a href="/itemdetail/Dx108i">詳細</a></p-->
+			
+		</div>
+		
+	</div>
+	<div style="clear:both;">&nbsp;</div>
+</div>
+
+<!-- ▼ おすすめ（3列カテゴリ・カルーセル：自動充填版） ▼ -->
+<div id="featured-categories">
+  <div class="category-container">
+
+    <!-- ギフト・飲み比べ -->
+    <section id="fc-gift" class="category-section">
+      <h2 class="category-title">ギフト・飲み比べセット</h2>
+      <p class="category-description">元のおすすめ欄から自動で流し込みます。</p>
+      <div class="product-scroll-container">
+        <div class="product-list-scroll"></div>
+      </div>
+    </section>
+
+    <!-- 単品ビール -->
+    <section id="fc-single" class="category-section">
+      <h2 class="category-title">単品ビール（エール／ラガーほか）</h2>
+      <p class="category-description">スタイルや銘柄の単品を集約表示。</p>
+      <div class="product-scroll-container">
+        <div class="product-list-scroll"></div>
+      </div>
+    </section>
+
+    <!-- アイテム（グラス・おつまみ） -->
+    <section id="fc-items" class="category-section">
+      <h2 class="category-title">ビールを愉しむアイテム（グラス・おつまみ）</h2>
+      <p class="category-description">あると楽しい周辺アイテム。</p>
+      <div class="product-scroll-container">
+        <div class="product-list-scroll"></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+
+<div>
+その他の商品は
+        <a class="button" href="/?q=catalog">
+          <span class="fa-stack fa-sm" style="font-size: 1em; color: #800000;">
+            <i class="fa fa-circle fa-stack-2x"></i>
+            <i class="fas fa-book-open fa-stack-1x fa-inverse"></i>
+          </span>       
+        </a>
+        <a size="2" href="/?q=catalog" style="vertical-align:middle;">商品カタログ</a>
+        をご覧ください。
+</div>
+
+<!--/v-app-->
+</div>
+
+<!--
+<div id="favoriteitems" class="clearfix" style="overflow: hidden;"></div>
+
+<script src="https://unpkg.com/dexie@latest/dist/dexie.js"></script>
+<script>
+	var db = new Dexie("favorite");
+	db.version(1).stores({
+		favorite: 'itemid,sec'
+	});
+	var favel = document.getElementById("favorite");
+	var imagelist = '<br><h4 class="detail_subhead">お気に入り</h4>';
+	db.favorite.orderBy('sec').reverse().offset(0).limit(4).toArray((items)=>{
+		for (const id of items){
+			imagelist += '<div style="float:left; width:24%"><a href="https://bier.jp/itemdetail/'+id.itemid+'"><img src="https://bier.jp/images/beeroriginal/'+id.image+'" style="width:90%;padding:3px auto 3px auto;"><br>'+id.name+'</div>';
+		}
+		if (items.length){
+			document.getElementById("favoriteitems").innerHTML = imagelist;
+		}
+	});
+</script>
+-->
+<div id="favoritecols"></div>
+<script src="https://unpkg.com/dexie@latest/dist/dexie.js"></script>
+<script src="/static/js/bierjpfavoritelist.js"></script>
+
+
+<div id="ordinary" class="banners mt1">
+	<a href="/?q=nonalcohol">
+	<img src="/images/misc/banner_nonalcohol_beer.jpg" alt="美味しい『アルコールフリー』はこちら！！">
+	</a>
+	</a>
+	<!--a href="/?q=otsumami">
+	<img src="/images/misc/banner_german_food_otsumami.jpg"/>
+	</a-->
+	<!--a href="/?q=original">
+	<img src="/images/misc/banner_originalset.jpg" alt="bier.jp オリジナルセットで飲み比べ！！">
+	</a-->
+	<a href="/?q=barrel">
+	<img src="/images/misc/banner_keg_beer.jpg" alt="パーティ缶や樽ビールも扱っています">
+	</a>
+	<a href="/?q=catalog&type=%E5%B0%82%E7%94%A8%E3%82%B0%E3%83%A9%E3%82%B9">
+	<img src="/images/misc/banner_original_glass.jpg" alt="専用グラスも扱っています!">
+	</a>
+	<!--a href="/?q=history3" title="ドイツビールをお探しの方はコチラからどうぞ">
+	<img src="img/banner_german_mini.jpg" alt="ドイツビールを選ぶ方はここからどうぞ">
+	</a-->
+	<!--a href="/?q=history4" title="ベルギービールをお探しの方はコチラからどうぞ">
+	<img src="img/banner_belgium_mini.jpg" alt="ベルギービールを選ぶ方はここからどうぞ">
+	</a-->
+</div>
+
+</div>
+<!--/// * * 本文ここまで * * ///-->
+<div style="text-align: center;">
+	<p style="padding: 4px;">[運営会社: <a href="https://www.humeia.co.jp/" target="_blank">株式会社ヒューメイア</a> (<a href="https://www.invoice-kohyo.nta.go.jp/regno-search/detail?selRegNo=4010001086785" target="_blank">T4010001086785</a>)]</p>
+	<p style="padding: 4px;">[<a href="https://sites.google.com/bier.jp/shop" target="_blank">店舗案内</a> | <a href="/?q=info#tokutei">特定商取引法</a> | <a href="/?q=info#law">酒類販売管理者</a>]</p>
+</div>
+<div class="footer-space" style="height: 5rem;"></div>
+<script type="text/javascript">
+var $zoho=$zoho || {};$zoho.salesiq = $zoho.salesiq || 
+{widgetcode:"0bf76927f8a29829541ae8903863f9f39aba39edcb7620010cd5ee8fb5f0e2e3", values:{},ready:function(){$zoho.salesiq.visitor.info({"SessionID" : "DGGH0nyzqWkPm/vCIJN28A"});}};
+var d=document;s=d.createElement("script");s.type="text/javascript";s.id="zsiqscript";s.defer=true;
+s.src="https://salesiq.zoho.com/widget";t=d.getElementsByTagName("script")[0];t.parentNode.insertBefore(s,t);d.write("<div id='zsiqwidget'></div>");
+</script>
+  <button id="scrollToTop" onclick="scrollToTop()">&#8593;</button>
+
+<style>
+#scrollToTop {
+  display: none;
+  position: fixed;
+  bottom: 10px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  color: #ffffff;
+  background-color: #800000;
+  border: none;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 55px;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 999;
+}
+
+#scrollToTop:hover {
+  background-color: #555;
+}
+</style>
+
+<script>
+function scrollToTop() {
+  document.body.scrollTop = 0; // For Safari
+  document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE, and Opera
+}
+
+window.onscroll = function() {
+  scrollFunction();
+};
+
+function scrollFunction() {
+  var scrollToTopButton = document.getElementById("scrollToTop");
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    scrollToTopButton.style.display = "block";
+  } else {
+    scrollToTopButton.style.display = "none";
+  }
+}
+</script>
+
+<script>
+(function(){
+  // 1) #recommend から商品データを抽出
+  function extractItems(){
+    const nodes = document.querySelectorAll('#recommend .recom-item');
+    const items = [];
+    nodes.forEach(el=>{
+      const a = el.querySelector('h3 a');
+      const imgEl = el.querySelector('img.recom-pic');
+      const descEl = el.querySelector('.recom-text');
+
+      const name = a ? a.textContent.trim() : '';
+      const url = a ? a.getAttribute('href') : '#';
+      const img = imgEl ? imgEl.getAttribute('src') : '';
+      const categoryAttr = imgEl?.dataset?.category || '';
+      const priceAttr = imgEl?.dataset?.price || '';
+
+      // テキストから情報抽出
+      const text = (descEl ? descEl.innerText : '').replace(/\s+/g,' ').trim();
+
+      // 価格（data-price優先、なければ本文から）
+      let price = null;
+      if (priceAttr) { price = parseInt(priceAttr.replace(/[^\d]/g,''),10); }
+      if (!price) {
+        const m = text.match(/価格[:：]?\s*([\d,]+)\s*円/);
+        if (m) price = parseInt(m[1].replace(/,/g,''),10);
+      }
+
+      // 在庫
+      let stockLabel = '';
+      const mStock = text.match(/在庫[:：]?\s*([^\s]+)/);
+      if (mStock) stockLabel = mStock[1];
+      let stockClass = '';
+      if (/欠品/.test(stockLabel)) stockClass = 'soldout';
+      else if (/残\d+/.test(stockLabel)) {
+        const n = parseInt(stockLabel.replace(/[^\d]/g,''),10);
+        stockClass = (n <= 3) ? 'low' : 'ok';
+      } else if (/◎/.test(stockLabel)) stockClass = 'ok';
+
+      // ABV / 容量（あれば）
+      const abv = (text.match(/(\d{1,2}(?:\.\d)?)\s*%/)||[])[1] || '';
+      const volume = (text.match(/(\d{3,4})\s*ml/i)||[])[1] || '';
+
+      // 要冷蔵など
+      const isCold = /要冷蔵|冷蔵配送/.test(text);
+
+      // グループ判定
+      const group = (()=>{
+        const giftKeys = ['バラエティセット','オクトーバーフェスト','ギフト','セット'];
+        const itemKeys = ['専用グラス','食品'];
+        if (giftKeys.some(k=>categoryAttr.includes(k))) return 'gift';
+        if (itemKeys.some(k=>categoryAttr.includes(k))) return 'items';
+        return 'single';
+      })();
+
+      items.push({
+        name, url, img,
+        category: categoryAttr,
+        price,
+        stockLabel, stockClass,
+        abv, volume,
+        isCold,
+        group
+      });
+    });
+    return items;
+  }
+
+  // 2) カード描画
+  function render(list, container){
+    if (!container) return;
+    list.forEach(it=>{
+      const a = document.createElement('a');
+      a.className = 'product-card';
+      a.href = it.url;
+
+      const abvVol = (it.abv || it.volume)
+        ? `${it.abv ? (it.abv + '%') : ''}${(it.abv && it.volume) ? ' / ' : ''}${it.volume ? (it.volume + 'ml') : ''}`
+        : '';
+
+      a.innerHTML = `
+        <img class="product-image" src="${it.img}" alt="${it.name}">
+        <div class="product-info">
+          <div class="row-line">
+            ${it.category ? `<span class="tag">${it.category}</span>` : ``}
+            ${it.isCold ? `<span class="tag tag-cold">要冷蔵</span>` : ``}
+          </div>
+          <h3 class="product-name">${it.name}</h3>
+          <p class="product-description-card">${abvVol}</p>
+          <div class="row-line between">
+            <p class="product-price">¥ ${it.price ? it.price.toLocaleString() : '-'}</p>
+            ${it.stockLabel ? `<span class="badge-stock ${it.stockClass}">${it.stockLabel}</span>` : ``}
+          </div>
+        </div>
+      `;
+      container.appendChild(a);
+    });
+  }
+
+  // 3) 実行
+  document.addEventListener('DOMContentLoaded', function(){
+    const items = extractItems();
+
+    const gift = items.filter(i=>i.group==='gift');
+    const single = items.filter(i=>i.group==='single');
+    const extras = items.filter(i=>i.group==='items');
+
+    render(gift,   document.querySelector('#fc-gift  .product-list-scroll'));
+    render(single, document.querySelector('#fc-single.product-list-scroll') || document.querySelector('#fc-single  .product-list-scroll'));
+    render(extras, document.querySelector('#fc-items  .product-list-scroll'));
+  });
+})();
+</script>
+
+
+</body>
+</html>
+
